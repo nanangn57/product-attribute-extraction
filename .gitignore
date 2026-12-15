@@ -40,9 +40,7 @@ results/
 
 # Earlier report drafts and working notes (not part of the submitted report)
 reports/*
-!reports/report_v2.md
-!reports/analysis.md
-!reports/figures/
+!reports/report_product_attribute_extraction.pdf
 notes/
 plans/
 research/
