@@ -1,0 +1,4 @@
+68d45e234eb4a928074dfd868cead0219ab85354cc53d20e772753c6bb9169d3  bert-base-uncased/model.safetensors
+f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b  Qwen3-0.6B/model.safetensors
+9a16ed5cacba959e63b62e2b6840c3eca2b51c3c3e51d31367ef8e4aafeae33c  paw_cache/base_models/qwen3-0.6b-q6_k.gguf
+9a16ed5cacba959e63b62e2b6840c3eca2b51c3c3e51d31367ef8e4aafeae33c  Qwen3-0.6B-GGUF/qwen3-0.6b-q6_k.gguf

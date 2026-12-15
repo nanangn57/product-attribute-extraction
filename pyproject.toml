@@ -1,0 +1,50 @@
+[project]
+name = "product-attribute-extraction"
+version = "0.1.0"
+description = "Product attribute value extraction on OA-Mine and WDC-PAVE: BERT tagger vs Qwen3-0.6B (+LoRA) vs Program-as-Weights"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch==2.15.0",
+    "transformers==5.22.2",
+    "peft==0.21.2",
+    "accelerate==1.15.0",
+    "datasets==5.1.0",
+    "huggingface-hub==2.4.0",
+    "safetensors==0.8.0",
+    "gguf==0.19.0",
+    # Prebuilt Metal wheel from the PAW index (see tool.uv.sources). programasweights requires <=0.3.36.
+    "llama-cpp-python==0.3.36",
+    "programasweights==0.4.14",
+    "numpy==2.5.4",
+    "pandas==3.1.1",
+    "tabulate==0.10.0",
+    "rapidfuzz==3.14.6",
+    "seqeval==1.2.2",
+    "psutil==7.2.2",
+    "tqdm==4.70.1",
+    "python-dotenv==1.2.4",
+    "truststore==0.10.5",
+]
+
+[dependency-groups]
+dev = ["pytest==9.2.0"]
+
+[tool.uv]
+package = false
+native-tls = true
+# Experiments run on Apple silicon only (MPS + llama.cpp Metal).
+environments = ["sys_platform == 'darwin' and platform_machine == 'arm64'"]
+
+[[tool.uv.index]]
+name = "programasweights"
+url = "https://pypi.programasweights.com/simple/"
+explicit = true
+
+[tool.uv.sources]
+# The PAW index hosts prebuilt llama-cpp-python wheels; programasweights itself comes from PyPI.
+llama-cpp-python = { index = "programasweights" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
