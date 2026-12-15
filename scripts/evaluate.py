@@ -1,4 +1,4 @@
-"""Score a prediction JSONL and write per-method metrics CSVs (plan step 2.3 + Wave 2 additions).
+"""Score a prediction JSONL and write per-method metrics CSVs.
 
 Usage:
     python scripts/evaluate.py results/predictions/oa-mine/<run>.jsonl
@@ -37,7 +37,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from src import data, eval as ev  # noqa: E402
+from src.helpers import data, eval as ev  # noqa: E402
 
 METRICS = ROOT / "results" / "metrics"
 PROTOCOLS = ("schema", "extractgpt")

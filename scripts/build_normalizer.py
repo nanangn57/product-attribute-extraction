@@ -1,4 +1,4 @@
-"""WDC plan step 1.11: build data/normalizer/wdc-pave_lookup.json for src/normalize_rules.py.
+"""Build data/normalizer/wdc-pave_lookup.json for src/helpers/normalize_rules.py.
 
 Usage: python scripts/build_normalizer.py
 
@@ -24,8 +24,8 @@ from rapidfuzz import fuzz
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from src import data  # noqa: E402
-from src import normalize_rules as NR  # noqa: E402
+from src.helpers import data  # noqa: E402
+from src.helpers import normalize_rules as NR  # noqa: E402
 
 
 def _initials(name: str) -> str:

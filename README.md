@@ -10,7 +10,7 @@ The project compares five methods for extracting attribute values (brand, colour
 | Qwen3-0.6B with LoRA fine-tuning | `src/methods/qwen_lora.py`, `scripts/run_qwen_lora.py` |
 | Program-as-Weights (PAW): compiled LoRA for a Qwen3-0.6B interpreter | `src/methods/paw.py`, `scripts/run_paw.py` |
 | Qwen3-0.6B base model, zero-shot and few-shot prompting | `src/methods/qwen_base.py`, `scripts/run_qwen_base.py` |
-| Rule-based normaliser applied to extracted values (WDC-PAVE) | `src/normalize_rules.py`, `scripts/apply_rules.py` |
+| Rule-based normaliser applied to extracted values (WDC-PAVE) | `src/helpers/normalize_rules.py`, `scripts/apply_rules.py` |
 
 | Dataset | Input | Source |
 |---|---|---|
@@ -20,7 +20,8 @@ The project compares five methods for extracting attribute values (brand, colour
 ## Repository layout
 
 ```
-src/            shared code: data loading, prompts and parser, evaluation, timing, rule normaliser, methods/
+src/methods/    the four extraction methods (BERT tagger, Qwen base, Qwen + LoRA, PAW)
+src/helpers/    shared code: data loading, prompts and parser, evaluation, timing, GPU lock, span projection, rule normaliser
 scripts/        command-line entry points for data preparation, training, inference, evaluation and figures
 tests/          unit tests (pytest)
 data/           only data/paw_specs/**/programs.json is committed (the IDs of the compiled PAW programs);
@@ -104,11 +105,11 @@ python scripts/apply_rules.py results/predictions/wdc-pave/<run>.jsonl  # -> res
 python scripts/evaluate.py results/predictions/wdc-pave-norm/<run>__rules.jsonl --dataset wdc-pave-norm
 
 python scripts/evaluate.py results/predictions/wdc-pave/<run>.jsonl --dataset wdc-pave
-python scripts/wdc_summary.py            # main WDC-PAVE table
-python scripts/analyze_wdc.py            # length buckets and reports/figures/wdc_latency_vs_tokens.png
 ```
 
-### Efficiency, learning curve and seen vs unseen analysis
+The WDC-PAVE F1 scores in the report (exact_cs, schema protocol, with 95% CI) are the `exact_cs` / `schema` rows of `results/metrics/wdc_<run>_accuracy.csv`.
+
+### Efficiency and learning curve
 
 | Report item | Command |
 |---|---|
@@ -116,16 +117,9 @@ python scripts/analyze_wdc.py            # length buckets and reports/figures/wd
 | Accuracy against speed (`reports/figures/pareto.png`) | `python scripts/benchmark_official.py pareto` |
 | Batched LoRA throughput (3.6 products per second) | `python scripts/benchmark_batched.py --np 1 4 8 16` |
 | Learning curve (Table 6, `reports/figures/learning_curve.png`) | `python scripts/learning_curve.py ids`, then the `bert-train`, `bert-test` and `lora-test` steps listed in the script's docstring, then `collect` |
-| Seen vs unseen analysis (Section 4.3, `reports/analysis.md`) | `python scripts/seen_unseen.py` |
 
-### Optional checks
-
-```bash
-python scripts/wdc_data_stats.py                     # WDC-PAVE integrity checks and length profile (needs the Qwen tokenizer)
-python scripts/tune_normalizer.py                    # re-runs the dev-set tuning of the normaliser settings
-python scripts/check_normalizer_oracle.py            # compares the normaliser with the WDC-PAVE authors' generic rules
-```
+The seen vs unseen analysis (Section 4.3), the WDC-PAVE length breakdown and the method diagrams are presentation only; their results are in the report and the code is not included.
 
 ## Licences and data
 
-OA-Mine data is taken from the ExtractGPT repository (Apache-2.0) and WDC-PAVE from its public release. Neither dataset is redistributed here. The WDC-PAVE authors' normalisation code was not copied: `src/normalize_rules.py` re-implements the documented rules, and its lookup tables are built only from the training data.
+OA-Mine data is taken from the ExtractGPT repository (Apache-2.0) and WDC-PAVE from its public release. Neither dataset is redistributed here. The WDC-PAVE authors' normalisation code was not copied: `src/helpers/normalize_rules.py` re-implements the documented rules, and its lookup tables are built only from the training data.

@@ -1,4 +1,4 @@
-"""Scoring in the ExtractGPT convention (plan step 2.1; research/01 section 4).
+"""Scoring in the ExtractGPT convention.
 
 Bucket per (offer, schema attribute):
     gold absent / pred absent   -> nn (ignored)
@@ -14,7 +14,7 @@ Match modes: "exact" = casefold + strip + collapsed whitespace equality;
              "fuzzy" = NFKC/lowercase/punctuation-stripped text with rapidfuzz ratio >= threshold.
 
 Protocols:
-    "schema"     (default, plan section 4.1): every attribute of the category schema is scored, so
+    "schema"     (default): every attribute of the category schema is scored, so
                  hallucinations on absent attributes count as nv.
     "extractgpt" (compat): only attributes present in the gold dict are scored, as in
                  ExtractGPT pieutils/evaluation.py (`unique_attribute not in target: continue`).
@@ -233,7 +233,7 @@ def bootstrap_f1(
     return out
 
 
-# ---------------------------------------------------------------- WDC breakdowns (plan 1.6)
+# ---------------------------------------------------------------- WDC breakdowns
 def _finish(c: dict) -> dict:
     p, r, f = prf(c)
     return {**c, "precision": p, "recall": r, "f1": f}

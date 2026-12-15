@@ -1,9 +1,9 @@
-"""Phase 7: official, SEQUENTIAL efficiency benchmark (plan §4.2 / step 7.1-7.2, Wave 4).
+"""Official, SEQUENTIAL efficiency benchmark.
 
 Re-times the frozen Wave 3 models on the OA-Mine test set (491 products) with the Wave 3 settings:
 10 warm-up products excluded, batch 1 (BERT also MPS batch 64 and a CPU batch-1 check), the same
 llama.cpp / PAW runtime settings, GPU lock held, nothing else running. Each job does `--passes`
-timed passes (default 3, plan §4.2) in one process; the official row is the per-metric median and
+timed passes (default 3) in one process; the official row is the per-metric median and
 the range (min/max) is kept.
 
 These runs regenerate outputs for the same frozen models; they are NOT new test evaluations.
@@ -33,8 +33,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from src import data, timing  # noqa: E402
-from src.gpu_lock import gpu_lock  # noqa: E402
+from src.helpers import data, timing  # noqa: E402
+from src.helpers.gpu_lock import gpu_lock  # noqa: E402
 
 PRED_DIR = ROOT / "results" / "predictions" / "oa-mine"
 TMP = ROOT / "results" / "tmp" / "phase7"
@@ -291,7 +291,7 @@ def cmd_collect_wdc() -> None:
     """results/metrics/wdc_efficiency.md from the WDC phase-7 logs (median over passes; 1M extrapolation)."""
     import pandas as pd
 
-    from src import prompts_wdc as PW
+    from src.helpers import prompts_wdc as PW
 
     rows = []
     for job in JOBS:

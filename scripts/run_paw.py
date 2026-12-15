@@ -32,8 +32,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from src import data, prompts as P, timing  # noqa: E402
-from src.gpu_lock import gpu_lock  # noqa: E402
+from src.helpers import data, prompts as P, timing  # noqa: E402
+from src.helpers.gpu_lock import gpu_lock  # noqa: E402
 from src.methods import paw as M  # noqa: E402
 
 PRED_DIR = ROOT / "results" / "predictions" / "oa-mine"
@@ -106,7 +106,7 @@ def cmd_compile(a) -> None:
     _write_json(LOG_DIR / f"{log_name('paw_compile')}_{a.revision}.json", rev)
     failed = [c for c in specs if not rev.get(c, {}).get("program_id")]
     if failed:
-        raise SystemExit(f"compile failed for {failed} (plan R1)")
+        raise SystemExit(f"compile failed for {failed}")
 
 
 def cmd_finalize(a) -> None:
@@ -190,7 +190,7 @@ def cmd_run(a) -> None:
         if data.is_wdc(M.DATASET):
             out = PRED_DIR / ("paw.jsonl" if a.input == "title+desc" else "paw_title.jsonl")
         if out.exists() and not a.force_overwrite_test:
-            raise SystemExit(f"{out} exists: the test set is run exactly once (plan §2)")
+            raise SystemExit(f"{out} exists: the test set is run exactly once")
         name = "paw"
     else:
         if a.split != "dev":

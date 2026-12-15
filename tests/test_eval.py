@@ -6,7 +6,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from src import data, eval as ev, timing  # noqa: E402
+from src.helpers import data, eval as ev, timing  # noqa: E402
 
 
 def rec(i, cat, gold):

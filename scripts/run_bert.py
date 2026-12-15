@@ -1,4 +1,4 @@
-"""BERT BIO tagger runner (plan Phase 4, Track A).
+"""BERT BIO tagger runner.
 
 Usage:
     python scripts/run_bert.py spans    # 4.1 span-projection stats + extractive recall ceiling (CPU)
@@ -33,8 +33,8 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from src import data, eval as ev, spans, timing  # noqa: E402
-from src.gpu_lock import gpu_lock  # noqa: E402
+from src.helpers import data, eval as ev, spans, timing  # noqa: E402
+from src.helpers.gpu_lock import gpu_lock  # noqa: E402
 from src.methods import bert_tagger as bt  # noqa: E402
 
 METHOD = "bert"
@@ -178,7 +178,7 @@ def cmd_train(a) -> None:
              "device": str(device), "n_train_products": len(train_recs)}
     lg("bert_train.json").write_text(json.dumps(hist, indent=2) + "\n")
     write_jsonl(lg("bert_dev_predictions.jsonl"), pred_rows(dev_recs, dev_preds))
-    if WDC["on"]:  # dev curves for plan step 2.1
+    if WDC["on"]:  # dev curves
         (METRICS / "wdc_dev_bert.json").write_text(json.dumps(
             {"config": dataclasses.asdict(cfg), "best_epoch": hist["best_epoch"], "epochs": hist["epochs"],
              "peak_rss_mb": hist["peak_rss_mb"], "peak_mps_driver_mb": hist["peak_mps_driver_mb"]}, indent=2) + "\n")

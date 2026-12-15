@@ -1,4 +1,4 @@
-"""Program-as-Weights (PAW, arXiv:2607.02512) on OA-Mine (plan Phase 6, Wave 3 Track C).
+"""Program-as-Weights (PAW, arXiv:2607.02512) on OA-Mine.
 
 One natural-language spec per category -> hosted compile (4B compiler `paw-4b-qwen3-0.6b`) -> a LoRA
 adapter + pseudo-program for the frozen Qwen3-0.6B interpreter -> local llama.cpp inference on the
@@ -6,7 +6,7 @@ shared Q6_K GGUF (`models/paw_cache/base_models/qwen3-0.6b-q6_k.gguf`, sha256 9a
 
 Framing: PAW = few-shot (the 3-5 `data/fewshot/oa-mine.json` examples inside each spec) + a one-time
 hosted compile; it is not zero-data. Specs contain ONLY the category name, its schema attribute list,
-the shared output-format instructions (§6, wording from `src/prompts.py`) and the few-shot examples
+the shared output-format instructions (§6, wording from `src/helpers/prompts.py`) and the few-shot examples
 (user decision 2026-11-08: public programs approved).
 
 Outputs follow the shared contract: the raw program output is parsed with the frozen
@@ -26,8 +26,8 @@ import time
 from pathlib import Path
 from typing import Callable
 
-from src import data, prompts as P
-from src import prompts_wdc as PW
+from src.helpers import data, prompts as P
+from src.helpers import prompts_wdc as PW
 
 ROOT = Path(__file__).resolve().parents[2]
 SPEC_DIR = ROOT / "data" / "paw_specs"
@@ -46,7 +46,7 @@ INPUT_MODE = "title+desc"
 
 def configure(dataset: str, input_mode: str = "title+desc") -> None:
     """Switch this module to a WDC-PAVE contract (v2-wdc[-norm]): specs under data/paw_specs/<dataset>/, own
-    programs.json, n_ctx / max_tokens from src/prompts_wdc.py, program input = "Title: ...\\nDescription: ..."."""
+    programs.json, n_ctx / max_tokens from src/helpers/prompts_wdc.py, program input = "Title: ...\\nDescription: ..."."""
     global SPEC_DIR, PROGRAMS_JSON, N_CTX, MAX_TOKENS, DATASET, PROMPT_VERSION, INPUT_MODE
     DATASET, INPUT_MODE = dataset, input_mode
     if data.is_wdc(dataset):
@@ -192,7 +192,7 @@ def compile_spec(spec: str, retries: int = 6, base_delay_s: float = 10.0, log: C
         t0 = time.perf_counter()
         try:
             prog = paw.compile(spec, compiler=COMPILER, public=True)
-        except Exception as e:  # noqa: BLE001 - retry any transport / API error (plan R1)
+        except Exception as e:  # noqa: BLE001 - retry any transport / API error
             dt = time.perf_counter() - t0
             rec["errors"].append(f"{type(e).__name__}: {e} ({dt:.1f}s)")
             delay = base_delay_s * 2**attempt * (1 + 0.1 * random.random())

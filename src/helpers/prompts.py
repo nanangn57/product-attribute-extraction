@@ -1,4 +1,4 @@
-"""Shared prompt template + robust JSON parser for the Qwen-based methods (plan step 3.1, section 6).
+"""Shared prompt template + robust JSON parser for the Qwen-based methods.
 
 FROZEN after Wave 2: base zero/few-shot (method 4), LoRA SFT + inference (method 2) and the PAW
 output contract (method 3) all use exactly this file. Any change must bump `PROMPT_VERSION`, and
@@ -39,8 +39,8 @@ IM_START, IM_END = "<|im_start|>", "<|im_end|>"
 NO_THINK = "<think>\n\n</think>\n\n"
 STOP = [IM_END, "<|endoftext|>"]
 
-# Shared decoding settings (plan section 6): greedy; the longest gold JSON in OA-Mine train/test is
-# 154 Qwen3 tokens (one-line format_json, Q6_K GGUF tokenizer, scripts/smoke_prompt.py), so
+# Shared decoding settings: greedy; the longest gold JSON in OA-Mine train/test is
+# 154 Qwen3 tokens (one-line format_json, Q6_K GGUF tokenizer), so
 # max_tokens = 320 (~2x). n_ctx 2048 = PAW's runtime setting; longest few-shot prompt ~0.9k tokens.
 GEN_KWARGS = {"temperature": 0.0, "top_p": 1.0, "top_k": 1, "repeat_penalty": 1.0, "max_tokens": 320, "stop": STOP}
 N_CTX = 2048
@@ -96,7 +96,7 @@ def sft_target(output: dict[str, str], attributes: list[str]) -> str:
 # ------------------------------------------------------------------------------------------- parser
 _THINK_RE = re.compile(r"<think>.*?(</think>|$)", re.S)
 _FENCE_RE = re.compile(r"```(?:json|JSON)?")
-_ABSENT = {"", "n/a", "none", "null"}  # same set as src/eval.py ABSENT_STRINGS
+_ABSENT = {"", "n/a", "none", "null"}  # same set as src/helpers/eval.py ABSENT_STRINGS
 _SMART = str.maketrans({"\u201c": '"', "\u201d": '"', "\u2018": "'", "\u2019": "'"})
 _TRAILING_COMMA_RE = re.compile(r",\s*([}\]])")
 _DQ_PAIR_RE = re.compile(r'"((?:[^"\\\n]|\\.)+)"\s*:\s*(?:"((?:[^"\\\n]|\\.)*)"|(null|None|n/a))')

@@ -1,4 +1,4 @@
-"""WDC plan step 1.4: few-shot pool (3 examples per category, from train_large minus dev).
+"""Few-shot pool (3 examples per category, from train_large minus dev).
 
 Usage: python scripts/make_wdc_fewshot.py
 Writes data/fewshot/wdc-pave.json (raw values) and data/fewshot/wdc-pave-norm.json (same ids, normalised
@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from src import data  # noqa: E402
+from src.helpers import data  # noqa: E402
 
 K = 3
 

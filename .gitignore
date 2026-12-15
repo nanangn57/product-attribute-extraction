@@ -56,6 +56,15 @@ scripts/paw_smoke.py
 scripts/smoke_prompt.py
 scripts/wdc_memory_probe.py
 scripts/make_tables.py
+
+# Analysis, figures and dev-time checks: results are in the report, not needed to reproduce the experiments
+scripts/seen_unseen.py
+scripts/analyze_wdc.py
+scripts/method_diagrams.py
+scripts/wdc_data_stats.py
+scripts/tune_normalizer.py
+scripts/check_normalizer_oracle.py
+scripts/wdc_summary.py
 requirements.txt
 
 # Only the evaluation tests are shared

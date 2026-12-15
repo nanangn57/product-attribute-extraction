@@ -1,7 +1,7 @@
-"""Machine-wide GPU (Metal/MPS) lock so parallel method tracks never share the GPU (plan R13).
+"""Machine-wide GPU (Metal/MPS) lock so parallel method tracks never share the GPU.
 
 Usage:
-    from src.gpu_lock import gpu_lock
+    from src.helpers.gpu_lock import gpu_lock
     with gpu_lock("qwen_base zero-shot") as lk:   # blocks until the GPU is free
         ...                                        # lk.wait_s = seconds spent waiting
 Implementation: an exclusive fcntl.flock on results/.gpu.lock (released automatically if the
@@ -18,7 +18,7 @@ from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 LOCK_PATH = ROOT / "results" / ".gpu.lock"
 log = logging.getLogger("gpu_lock")
 

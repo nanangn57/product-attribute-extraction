@@ -35,8 +35,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from src import data, timing  # noqa: E402
-from src.gpu_lock import gpu_lock  # noqa: E402
+from src.helpers import data, timing  # noqa: E402
+from src.helpers.gpu_lock import gpu_lock  # noqa: E402
 
 PRED_DIR = ROOT / "results" / "predictions" / "oa-mine"
 LOGS = ROOT / "results" / "logs"
@@ -83,7 +83,7 @@ def _write_jsonl(path: Path, rows: list[dict]) -> None:
 
 def _guard(path: Path) -> None:
     if path.exists():
-        raise SystemExit(f"{path} exists: one test run per model (plan §2)")
+        raise SystemExit(f"{path} exists: one test run per model")
 
 
 # ------------------------------------------------------------------------------------------- BERT

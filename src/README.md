@@ -16,7 +16,7 @@
 
 ## Shared prompt contract (methods 2–4)
 ```python
-from src import data, prompts as P
+from src.helpers import data, prompts as P
 schema, fewshot = data.load_schema(), data.load_fewshot()
 prompt = P.build_prompt(cat, schema[cat], title)                 # zero-shot (base zero-shot, LoRA)
 prompt = P.build_prompt(cat, schema[cat], title, fewshot[cat])   # few-shot (base few-shot)
@@ -39,7 +39,7 @@ Run names must not contain `_vs_`.
 ### Prediction JSONL schema (one line per product, every product of the evaluated split)
 | Field | Type | Required | Meaning |
 |---|---|---|---|
-| `id` | str | yes | record id from `src.data` (e.g. `oa-mine/test/0007`) |
+| `id` | str | yes | record id from `src.helpers.data` (e.g. `oa-mine/test/0007`) |
 | `category` | str | yes | product category |
 | `title` | str | yes | product title |
 | `pred` | dict[str, str] | yes | **every** schema attribute of the category → extracted value or `"n/a"` (use `parse_output(...)["pred"]` for generative methods) |

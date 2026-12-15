@@ -1,4 +1,4 @@
-"""WDC plan step 1.11: apply the frozen rule normaliser to a saved extraction prediction file.
+"""Apply the frozen rule normaliser to a saved extraction prediction file.
 
 Usage: python scripts/apply_rules.py results/predictions/wdc-pave/<method>.jsonl [--out PATH]
 Writes results/predictions/wdc-pave-norm/<method>__rules.jsonl (CPU only, no model inference). Each row keeps the
@@ -16,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from src import normalize_rules as NR  # noqa: E402
+from src.helpers import normalize_rules as NR  # noqa: E402
 
 OUT_DIR = ROOT / "results" / "predictions" / "wdc-pave-norm"
 

@@ -19,7 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from src.data import EXTRACTGPT_COMMIT, RAW_DIR, SPLITS  # noqa: E402
+from src.helpers.data import EXTRACTGPT_COMMIT, RAW_DIR, SPLITS  # noqa: E402
 
 REPO = "wbsg-uni-mannheim/ExtractGPT"
 BASE_URL = f"https://raw.githubusercontent.com/{REPO}/{EXTRACTGPT_COMMIT}/data/processed_datasets/oa-mine"

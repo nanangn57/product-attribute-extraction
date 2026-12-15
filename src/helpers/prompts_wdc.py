@@ -1,6 +1,6 @@
-"""Prompt contract `v2-wdc` for WDC-PAVE (title + description), WDC plan step 1.5.
+"""Prompt contract `v2-wdc` for WDC-PAVE (title + description).
 
-`src/prompts.py` (v1) stays frozen; this module only adds the description block, a normalisation variant
+`src/helpers/prompts.py` (v1) stays frozen; this module only adds the description block, a normalisation variant
 (`v2-wdc-norm`) and the context budget. The parser / ChatML helpers are re-used from v1.
 
 Contract
@@ -16,8 +16,8 @@ from __future__ import annotations
 
 import json
 
-from src import data
-from src.prompts import (  # noqa: F401  (re-exported: the parser and ChatML helpers are shared with v1)
+from src.helpers import data
+from src.helpers.prompts import (  # noqa: F401  (re-exported: the parser and ChatML helpers are shared with v1)
     GEN_KWARGS, NA, STOP, chat_prompt, format_json, normalize_pred, parse_output, sft_target,
 )
 

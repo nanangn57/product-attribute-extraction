@@ -1,4 +1,4 @@
-"""Qwen3-0.6B base control (plan steps 3.2-3.3): zero-shot (`zs`) / few-shot (`fs`) on the shared Q6_K GGUF.
+"""Qwen3-0.6B base control: zero-shot (`zs`) / few-shot (`fs`) on the shared Q6_K GGUF.
 
 Usage:
     python scripts/run_qwen_base.py --variant zs --split dev [--n 20]     # dev (tuning / smoke)
@@ -8,11 +8,11 @@ Writes
     test: results/predictions/oa-mine/qwen_base_<v>.jsonl, results/logs/qwen_base_<v>_test.json,
           and a provisional row in results/metrics/qwen_efficiency.csv.
 Test runs are recorded in results/logs/qwen_test_runs.jsonl; a second test run of the same variant
-is refused (plan section 2: exactly one test run per variant).
+is refused (exactly one test run per variant).
 Inference runs inside `gpu_lock` (one lock per job).
 
 WDC-PAVE (additive): --dataset wdc-pave|wdc-pave-norm [--input title|title+desc] uses the v2-wdc / v2-wdc-norm contract
-(src/prompts_wdc.py), writes results/predictions/<dataset>/qwen_base__<v>[...].jsonl, logs `wdc_*` under results/logs/ and
+(src/helpers/prompts_wdc.py), writes results/predictions/<dataset>/qwen_base__<v>[...].jsonl, logs `wdc_*` under results/logs/ and
 results/metrics/wdc_qwen_efficiency.csv; its single-test-run guard keys are prefixed with the dataset.
 """
 from __future__ import annotations
@@ -26,10 +26,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from src import data  # noqa: E402
-from src.gpu_lock import gpu_lock  # noqa: E402
+from src.helpers import data  # noqa: E402
+from src.helpers.gpu_lock import gpu_lock  # noqa: E402
 from src.methods import qwen_base as QB  # noqa: E402
-from src.timing import PeakRSS  # noqa: E402
+from src.helpers.timing import PeakRSS  # noqa: E402
 
 PRED_DIR = ROOT / "results" / "predictions" / "oa-mine"
 LOG_DIR = ROOT / "results" / "logs"
@@ -68,7 +68,7 @@ def run(variant: str, split: str, n: int | None, lora_path: Path | None = None, 
     """Shared by run_qwen_base.py and run_qwen_lora.py. Returns the log record."""
     wdc = data.is_wdc(dataset)
     run_name = f"{method}_{variant}" if method == "qwen_base" else method
-    if wdc:  # WDC names: <method>[__<variant>] (plan decision 10); title-only diagnostics get an "_title" tag
+    if wdc:  # WDC names: <method>[__<variant>]; title-only diagnostics get an "_title" tag
         run_name = (f"{method}__{variant}" if method == "qwen_base" else method) + ("_title" if input_mode == "title" else "")
     guard_key = f"{dataset}:{run_name}" if wdc else run_name
     if split == "test":

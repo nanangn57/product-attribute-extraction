@@ -1,7 +1,7 @@
-"""BERT BIO tagger, SU-OpenTag style with the attribute as query (plan Phase 4, Track A).
+"""BERT BIO tagger, SU-OpenTag style with the attribute as query.
 
 Input   : [CLS] attribute [SEP] title [SEP]   (one sequence per (product, schema attribute))
-Labels  : B / I / O over title words (src.spans.words = BERT basic pre-tokenisation); only the first
+Labels  : B / I / O over title words (src.helpers.spans.words = BERT basic pre-tokenisation); only the first
           word-piece of each word carries a label, the rest (and the query) get -100. n/a -> all O.
 WDC v2 path (cfg.mode == "title+desc", WDC plan 1.7): second segment = title words, a boundary word "|", description
           words; max_len 512 with stride-128 sliding windows (query repeated in every window), labels on all
@@ -23,7 +23,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from src import spans
+from src.helpers import spans
 
 LABELS = ("O", "B", "I")
 O, B, I = 0, 1, 2
@@ -404,7 +404,7 @@ def train(train_records: list[dict], dev_records: list[dict], schema: dict, cfg:
     out_dir. Returns a history dict (per-epoch loss / dev scores, wall time, peak MPS memory)."""
     from transformers import AutoModelForTokenClassification, AutoTokenizer, get_linear_schedule_with_warmup
 
-    from src import eval as ev
+    from src.helpers import eval as ev
 
     set_seed(cfg.seed)
     tok = AutoTokenizer.from_pretrained(cfg.model_dir)

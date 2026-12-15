@@ -1,4 +1,4 @@
-"""Span projection of gold attribute values onto product titles (plan step 4.1, Track A).
+"""Span projection of gold attribute values onto product titles.
 
 Each gold value is located in the title in this order:
   1. "exact"      case-insensitive exact substring (word-boundary occurrences preferred)

@@ -36,8 +36,8 @@ import psutil
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from src import data, prompts as P, timing  # noqa: E402
-from src.gpu_lock import gpu_lock  # noqa: E402
+from src.helpers import data, prompts as P, timing  # noqa: E402
+from src.helpers.gpu_lock import gpu_lock  # noqa: E402
 from src.methods import qwen_base as QB  # noqa: E402
 
 SERVER = ROOT / "models" / "tools" / "llama.cpp" / "build" / "bin" / "llama-server"

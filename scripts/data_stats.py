@@ -1,7 +1,7 @@
-"""Plan steps 1.2 + 1.4: verify OA-Mine format/counts, write results/metrics/data_stats.{csv,md},
+"""Verify OA-Mine format/counts, write results/metrics/data_stats.{csv,md},
 and generate data/fewshot/oa-mine.json (seed 42).
 
-Usage: python scripts/data_stats.py [--dataset wdc-pave]   (wdc-pave -> scripts/wdc_data_stats.py)
+Usage: python scripts/data_stats.py
 """
 from __future__ import annotations
 
@@ -15,17 +15,12 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from src import data  # noqa: E402
+from src.helpers import data  # noqa: E402
 
 EXPECTED = {"test": {"offers": 491, "pairs": 2451}, "train": {"offers": 1452, "pairs": 7360}}
 
 
 def main() -> None:
-    if "--dataset" in sys.argv:
-        if sys.argv[sys.argv.index("--dataset") + 1] != "wdc-pave":
-            raise SystemExit("--dataset must be oa-mine (default) or wdc-pave")
-        from scripts.wdc_data_stats import main as wdc_main
-        return wdc_main()
     data.write_schema()
     schema = data.load_schema()
     rows = []

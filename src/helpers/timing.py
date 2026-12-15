@@ -1,4 +1,4 @@
-"""Timing / memory harness (plan step 2.2): warm-up excluded, p50/p95 latency, throughput,
+"""Timing / memory harness: warm-up excluded, p50/p95 latency, throughput,
 peak RSS (psutil sampler) and optional MPS memory, plus the 1M-product extrapolation.
 
 Row format matches results/metrics/efficiency.csv (EFFICIENCY_COLUMNS).
@@ -18,7 +18,7 @@ EFFICIENCY_COLUMNS = [
     "latency_p50_ms", "latency_p95_ms", "latency_mean_ms", "throughput_per_s",
     "peak_rss_mb", "mps_allocated_mb", "hours_per_1M", "energy_kwh_per_1M", "cost_usd_per_1M",
 ]
-ASSUMED_POWER_W = 25.0  # assumption unless measured (plan 4.2)
+ASSUMED_POWER_W = 25.0  # assumption unless measured
 USD_PER_KWH = 0.15
 HARDWARE_USD = 599.0
 HARDWARE_YEARS = 3.0

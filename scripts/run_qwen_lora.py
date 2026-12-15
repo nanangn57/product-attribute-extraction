@@ -1,4 +1,4 @@
-"""Qwen3-0.6B + LoRA (plan Phase 5).
+"""Qwen3-0.6B + LoRA.
 
     python scripts/run_qwen_lora.py train                      # 5.1-5.2: PEFT LoRA on MPS, inside the GPU lock
     python scripts/run_qwen_lora.py export                     # 5.3: adapter -> GGUF (convert_lora_to_gguf.py)
@@ -25,12 +25,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from src import data  # noqa: E402
-from src import prompts as P  # noqa: E402
-from src import prompts_wdc as PW  # noqa: E402
-from src.gpu_lock import gpu_lock  # noqa: E402
+from src.helpers import data  # noqa: E402
+from src.helpers import prompts as P  # noqa: E402
+from src.helpers import prompts_wdc as PW  # noqa: E402
+from src.helpers.gpu_lock import gpu_lock  # noqa: E402
 from src.methods import qwen_lora as QL  # noqa: E402
-from src.timing import PeakRSS  # noqa: E402
+from src.helpers.timing import PeakRSS  # noqa: E402
 
 LOG_DIR = ROOT / "results" / "logs"
 GGUF_ADAPTER = QL.ADAPTER_DIR / "qwen_lora_adapter.gguf"

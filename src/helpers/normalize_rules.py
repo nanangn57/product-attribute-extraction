@@ -1,4 +1,4 @@
-"""Rule-based normaliser for WDC-PAVE (WDC plan decision 12, step 1.11): the deterministic second stage of
+"""Rule-based normaliser for WDC-PAVE: the deterministic second stage of
 BERT + rules, also applied to the extraction output of every other method.
 
     normalize(category, attribute, value) -> (value_out, how)
@@ -15,7 +15,7 @@ Lookups (data/normalizer/wdc-pave_lookup.json, scripts/build_normalizer.py) are 
 The authors' normalisation code (wbsg-uni-mannheim/wdc-pave, pieutils/normalization.py, blob
 70bf248574fb1510b9c134da34b68ecb0d1befcd, no LICENSE file) is NOT copied: the generic logic below is re-implemented
 from the documented rules; the authors' value dictionaries and special cases (written over all splits, test
-included) are never used. The authors' generic functions only serve as a test oracle (tests/test_normalize_rules.py).
+included) are never used. The authors' generic functions only serve as a test oracle.
 """
 from __future__ import annotations
 
@@ -26,13 +26,13 @@ from pathlib import Path
 
 from rapidfuzz import fuzz, process
 
-from src import data
+from src.helpers import data
 
 NORMALIZER_VERSION = "wdc-rules-2026-11-09"
 LOOKUP_PATH = data.DATA_DIR / "normalizer" / "wdc-pave_lookup.json"
 NA = "n/a"
 
-# Tunable on dev only (scripts/tune_normalizer.py); the frozen values are recorded in results/metrics/wdc_normalizer_dev.md.
+# Tuned on dev only; these are the frozen values used for every reported result.
 CONFIG = {
     "paper_weight_decimals": 1,   # documentation says 2; the authors' code and train gold use 1 (dev-checked)
     "fuzzy": True,

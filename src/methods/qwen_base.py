@@ -1,8 +1,8 @@
-"""Qwen3-0.6B llama.cpp runner (plan steps 3.2-3.3; reused by Phase 5 LoRA and, read-only, by Track C PAW).
+"""Qwen3-0.6B llama.cpp runner (reused by LoRA and, read-only, by PAW).
 
-Every Qwen-based method runs on the SAME Q6_K GGUF (`GGUF`, plan section 6) through llama-cpp-python
+Every Qwen-based method runs on the SAME Q6_K GGUF (`GGUF`) through llama-cpp-python
 with Metal (`n_gpu_layers=-1`), `n_ctx=prompts.N_CTX` and greedy `prompts.GEN_KWARGS`. The frozen
-prompt/parser come from `src/prompts.py`; this module only adds model loading, per-product latency
+prompt/parser come from `src/helpers/prompts.py`; this module only adds model loading, per-product latency
 logging and the prediction-row format of src/README.md.
 
 Stable interface:
@@ -25,10 +25,10 @@ import time
 from pathlib import Path
 from typing import Iterable
 
-from src import data
-from src import prompts as P
-from src import prompts_wdc as PW
-from src import timing
+from src.helpers import data
+from src.helpers import prompts as P
+from src.helpers import prompts_wdc as PW
+from src.helpers import timing
 
 ROOT = Path(__file__).resolve().parents[2]
 GGUF = ROOT / "models" / "Qwen3-0.6B-GGUF" / "qwen3-0.6b-q6_k.gguf"
@@ -53,7 +53,7 @@ class QwenRunner:
     ):
         from llama_cpp import Llama  # imported lazily so CPU-only helpers/tests don't need Metal
 
-        # WDC-PAVE uses the v2-wdc contract (src/prompts_wdc.py): larger n_ctx / max_tokens, title + description.
+        # WDC-PAVE uses the v2-wdc contract (src/helpers/prompts_wdc.py): larger n_ctx / max_tokens, title + description.
         self.dataset, self.input_mode = dataset, input_mode
         self.wdc = data.is_wdc(dataset)
         self.norm = dataset == "wdc-pave-norm"

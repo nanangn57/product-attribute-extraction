@@ -1,4 +1,4 @@
-"""WDC plan step 1.2: write data/schemas/wdc-pave.json and data/schemas/wdc-pave-norm.json.
+"""Write data/schemas/wdc-pave.json and data/schemas/wdc-pave-norm.json.
 
 Usage: python scripts/make_wdc_schemas.py [--classes]
 
@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from src import data  # noqa: E402
+from src.helpers import data  # noqa: E402
 
 NAME, GEN, UNIT, STR = "name_expansion", "generalisation", "unit_conversion", "string_wrangling"
 OPERATIONS_LIST = (NAME, GEN, UNIT, STR)

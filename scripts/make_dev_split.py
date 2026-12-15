@@ -1,10 +1,10 @@
 """Wave 2: carve the 10% dev split from OA-Mine train (seed 42, stratified by category).
 
 Usage: python scripts/make_dev_split.py [--dataset oa-mine|wdc-pave]
-WDC-PAVE (WDC plan 1.3): 10% of train_large, stratified by category and grouped by cluster_id / identical title,
+WDC-PAVE: 10% of train_large, stratified by category and grouped by cluster_id / identical title,
 seed 42, shared by wdc-pave and wdc-pave-norm. Few-shot examples are chosen afterwards from train minus dev.
 Writes data/splits/oa-mine_dev_ids.json. Few-shot examples (data/fewshot/oa-mine.json) and train
-records with a duplicated title are never put in dev. Use `src.data.load_partition("train_minus_dev"
+records with a duplicated title are never put in dev. Use `src.helpers.data.load_partition("train_minus_dev"
 | "dev" | "test")` to load the partitions.
 """
 from __future__ import annotations
@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from src import data  # noqa: E402
+from src.helpers import data  # noqa: E402
 
 
 def main_wdc() -> None:

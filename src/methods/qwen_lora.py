@@ -1,4 +1,4 @@
-"""Qwen3-0.6B + LoRA SFT (plan Phase 5, steps 5.1-5.3): data building, PEFT training on MPS, GGUF export.
+"""Qwen3-0.6B + LoRA SFT: data building, PEFT training on MPS, GGUF export.
 
 SFT examples use the frozen zero-shot prompt (`prompts.build_prompt`) and target `prompts.sft_target`;
 the loss covers the assistant tokens only (prompt labels = -100). Inference uses `qwen_base.QwenRunner`
@@ -9,9 +9,9 @@ from __future__ import annotations
 import random
 from pathlib import Path
 
-from src import data
-from src import prompts as P
-from src import prompts_wdc as PW
+from src.helpers import data
+from src.helpers import prompts as P
+from src.helpers import prompts_wdc as PW
 
 ROOT = Path(__file__).resolve().parents[2]
 HF_MODEL = ROOT / "models" / "Qwen3-0.6B"

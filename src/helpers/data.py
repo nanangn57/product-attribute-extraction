@@ -1,4 +1,4 @@
-"""Data loading for the ExtractGPT OA-Mine subset (plan steps 1.1-1.4).
+"""Data loading for the ExtractGPT OA-Mine subset.
 
 Raw format (verified 2026-11-08 on the pinned commit, see results/metrics/data_stats.md):
     {"input": "<title>", "category": "<category>", "target_scores": {"<attr>": {"<value>": 1}}}
@@ -23,7 +23,7 @@ from collections import Counter, defaultdict
 from functools import lru_cache
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 DATA_DIR = ROOT / "data"
 DATASET = "oa-mine"
 RAW_DIR = DATA_DIR / "raw" / DATASET
@@ -32,7 +32,7 @@ FEWSHOT_PATH = DATA_DIR / "fewshot" / f"{DATASET}.json"
 SPLITS = ("train", "train_0.2", "test")
 NA = "n/a"
 
-# ---------------------------------------------------------------- WDC-PAVE registry (WDC plan step 1.1)
+# ---------------------------------------------------------------- WDC-PAVE registry
 # "wdc-pave" = extraction target (data/raw/wdc-pave/ext), "wdc-pave-norm" = normalised target (.../norm).
 # Both share offers, ids, the dev split and the few-shot ids. Raw file "train_large" is the training pool,
 # so the logical split "train" maps to it; "train_small" is the paper's 211-offer train (integrity checks only).
